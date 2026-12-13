@@ -19,22 +19,8 @@ server {
 
     client_max_body_size 2m;
 
-    # Cockpit is protected by its own login and TLS transport.
-    location = /cockpit {
-        return 301 /cockpit/;
-    }
-
-    location /cockpit/ {
-        proxy_pass https://127.0.0.1:9091/;
-        proxy_ssl_verify off;
-        proxy_http_version 1.1;
-        proxy_set_header Host $host;
-        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-        proxy_set_header X-Forwarded-Proto https;
-        proxy_set_header Upgrade $http_upgrade;
-        proxy_set_header Connection "upgrade";
-        proxy_read_timeout 86400s;
-        proxy_send_timeout 86400s;
+    location /cockpit {
+        return 302 https://cockpit.8.163.134.107.nip.io/;
     }
 
     location / {
@@ -45,6 +31,33 @@ server {
         proxy_set_header X-Http-Version $server_protocol;
         proxy_set_header X-TLS-SNI-Name $ssl_server_name;
         proxy_pass http://anubis;
+    }
+}
+
+# Cockpit must live at the root of its own hostname so its shell, WebSocket,
+# and root-relative assets continue to work.
+server {
+    listen 443 ssl;
+    listen [::]:443 ssl;
+    http2 on;
+    server_name cockpit.8.163.134.107.nip.io cockpit.8-163-134-107.sslip.io;
+
+    ssl_certificate /etc/nginx/ssl/selfsigned.crt;
+    ssl_certificate_key /etc/nginx/ssl/selfsigned.key;
+    ssl_protocols TLSv1.2 TLSv1.3;
+
+    location / {
+        proxy_pass https://127.0.0.1:9091;
+        proxy_ssl_verify off;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto https;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+        proxy_read_timeout 86400s;
+        proxy_send_timeout 86400s;
     }
 }
 
