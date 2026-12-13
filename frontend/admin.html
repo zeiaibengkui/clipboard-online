@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Clipboard Admin</title>
+    <link rel="icon" href="./clipboard.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/vendor/layui/css/layui.css" />
+    <link rel="stylesheet" href="./admin.css" />
+  </head>
+  <body>
+    <header class="admin-topbar">
+      <a class="admin-brand" href="/">clipboard.online</a>
+      <nav class="admin-nav">
+        <span>Admin</span>
+        <a class="layui-btn layui-btn-sm layui-btn-primary" href="/" target="_blank">
+          New clipboard
+        </a>
+      </nav>
+    </header>
+
+    <main class="admin-main">
+      <div class="admin-heading">
+        <div>
+          <h1>Clipboards</h1>
+          <p>Review named clips and their immutable snapshots.</p>
+        </div>
+        <button class="layui-btn layui-btn-primary" id="refreshButton" type="button">
+          <i class="layui-icon layui-icon-refresh"></i>
+          Refresh
+        </button>
+      </div>
+
+      <section class="admin-stats" aria-label="Clipboard statistics">
+        <article class="layui-card">
+          <div class="layui-card-body">
+            <span>Named clips</span>
+            <strong id="clipCount">—</strong>
+          </div>
+        </article>
+        <article class="layui-card">
+          <div class="layui-card-body">
+            <span>Snapshots</span>
+            <strong id="snapshotCount">—</strong>
+          </div>
+        </article>
+        <article class="layui-card">
+          <div class="layui-card-body">
+            <span>Stored text</span>
+            <strong id="storedBytes">—</strong>
+          </div>
+        </article>
+      </section>
+
+      <section class="layui-card admin-panel">
+        <div class="layui-card-header admin-panel-header">
+          <div>
+            <h2>Recent activity</h2>
+            <p>Snapshots remain available after a named clip is deleted.</p>
+          </div>
+          <form class="layui-form admin-search" lay-filter="clipSearch">
+            <input
+              class="layui-input"
+              type="search"
+              name="search"
+              placeholder="Find a clipboard"
+              autocomplete="off"
+            />
+            <button class="layui-btn layui-btn-normal" lay-submit lay-filter="search">
+              Search
+            </button>
+          </form>
+        </div>
+
+        <div class="layui-card-body">
+          <table id="clipTable" lay-filter="clipTable"></table>
+        </div>
+      </section>
+    </main>
+
+    <script type="text/html" id="clipActions">
+      <a class="layui-btn layui-btn-xs" lay-event="open">Open</a>
+      <a class="layui-btn layui-btn-xs layui-btn-primary" lay-event="snapshot">Snapshot</a>
+      <a class="layui-btn layui-btn-xs layui-btn-danger" lay-event="delete">Delete</a>
+    </script>
+
+    <script src="/vendor/layui/layui.js"></script>
+    <script src="./admin.js"></script>
+  </body>
+</html>

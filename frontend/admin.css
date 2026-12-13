@@ -1,0 +1,254 @@
+:root {
+  --admin-ink: #17191e;
+  --admin-muted: #69707d;
+  --admin-line: #e4e7ec;
+  --admin-surface: #ffffff;
+  --admin-canvas: #f5f6f8;
+  --admin-accent: #1e9fff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--admin-canvas);
+  color: var(--admin-ink);
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial,
+    sans-serif;
+}
+
+.admin-topbar {
+  height: 64px;
+  padding: 0 clamp(20px, 4vw, 56px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--admin-ink);
+  color: #ffffff;
+}
+
+.admin-brand {
+  color: #ffffff;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: 18px;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  text-decoration: none;
+}
+
+.admin-nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  color: #c8ccd4;
+  font-size: 14px;
+}
+
+.admin-nav .layui-btn-primary {
+  border-color: #454a55;
+  background: transparent;
+  color: #ffffff;
+}
+
+.admin-nav .layui-btn-primary:hover {
+  border-color: #ffffff;
+}
+
+.admin-main {
+  width: min(1440px, 100%);
+  margin: 0 auto;
+  padding: 36px clamp(20px, 4vw, 56px) 56px;
+}
+
+.admin-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.admin-heading h1,
+.admin-panel h2 {
+  margin: 0;
+  color: var(--admin-ink);
+  font-weight: 680;
+  letter-spacing: -0.035em;
+}
+
+.admin-heading h1 {
+  font-size: clamp(30px, 4vw, 44px);
+  line-height: 1.08;
+}
+
+.admin-heading p,
+.admin-panel-header p {
+  margin: 7px 0 0;
+  color: var(--admin-muted);
+  font-size: 14px;
+}
+
+.admin-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.admin-stats .layui-card {
+  margin: 0;
+  border: 1px solid var(--admin-line);
+  border-radius: 8px;
+  background: var(--admin-surface);
+  box-shadow: none;
+}
+
+.admin-stats .layui-card-body {
+  padding: 20px 22px;
+}
+
+.admin-stats span {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--admin-muted);
+  font-size: 13px;
+}
+
+.admin-stats strong {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: 28px;
+  font-weight: 650;
+  letter-spacing: -0.04em;
+}
+
+.admin-panel {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--admin-line);
+  border-radius: 8px;
+  background: var(--admin-surface);
+  box-shadow: none;
+}
+
+.admin-panel-header {
+  height: auto;
+  padding: 20px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  border-bottom-color: var(--admin-line);
+}
+
+.admin-panel h2 {
+  font-size: 19px;
+}
+
+.admin-panel .layui-card-body {
+  padding: 8px 22px 22px;
+}
+
+.admin-search {
+  width: min(390px, 100%);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+}
+
+.admin-search .layui-input {
+  height: 36px;
+  border-color: var(--admin-line);
+}
+
+.admin-search .layui-btn {
+  height: 36px;
+  margin: 0;
+}
+
+.admin-clip-name,
+.admin-hash {
+  color: var(--admin-accent);
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  text-decoration: none;
+}
+
+.admin-clip-name {
+  font-weight: 650;
+}
+
+.admin-preview {
+  display: block;
+  overflow: hidden;
+  color: #565e6b;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.admin-clip-name:hover,
+.admin-hash:hover {
+  text-decoration: underline;
+}
+
+.layui-table-view {
+  margin-bottom: 0;
+  border-color: var(--admin-line);
+}
+
+.layui-table th {
+  background: #fafbfc;
+  color: #565e6b;
+  font-weight: 600;
+}
+
+.layui-table-cell {
+  height: 44px;
+  line-height: 44px;
+}
+
+@media (max-width: 900px) {
+  .admin-panel-header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .admin-search {
+    width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .admin-topbar {
+    height: auto;
+    min-height: 60px;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+    padding-block: 14px;
+  }
+
+  .admin-nav {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .admin-main {
+    padding-top: 26px;
+  }
+
+  .admin-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .admin-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-panel .layui-card-body {
+    padding-inline: 14px;
+  }
+}

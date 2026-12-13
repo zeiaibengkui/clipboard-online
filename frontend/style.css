@@ -1,0 +1,100 @@
+#clip {
+  font-family: monospace;
+  font-size: 1rem;
+  line-height: 1.55;
+  height: 100%;
+  border: none;
+  width: 100%;
+  padding: 0.75rem;
+  resize: none;
+  outline: none;
+  background: transparent;
+  color: inherit;
+}
+
+footer {
+  display: flex;
+  gap: 0;
+  justify-content: space-between;
+  min-height: 2rem;
+  background: Canvas;
+  border-top: solid buttonborder 1px;
+  font-family: monospace;
+  font-size: 0.8rem;
+  line-height: 2rem;
+}
+
+footer > div {
+  padding: 0 2rem;
+  min-width: 0;
+}
+
+footer > div:last-child {
+  border-right: none;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  height: 100dvh;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  overflow: hidden;
+}
+
+main {
+  min-height: 0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  color-scheme: light dark;
+}
+
+a {
+  color: inherit;
+}
+
+.footer-links {
+  display: flex;
+  gap: 1rem;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.footer-links a {
+  text-decoration: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.footer-links a:hover {
+  text-decoration: underline;
+}
+
+.readonly #clip {
+  cursor: default;
+}
+
+@media (max-width: 600px) {
+  footer {
+    display: grid;
+    grid-template-columns: auto 1fr;
+  }
+
+  footer > div {
+    padding: 0 0.75rem;
+    border-right: solid gray 2px;
+  }
+
+  #copyright {
+    display: none;
+  }
+
+  .footer-links {
+    justify-content: flex-end;
+  }
+}

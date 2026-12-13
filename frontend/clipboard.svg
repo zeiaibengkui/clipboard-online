@@ -1,0 +1,22 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 32 32"
+  role="img"
+  aria-label="Clipboard Online"
+>
+  <rect width="32" height="32" rx="8" fill="#17191e" />
+  <path
+    d="M10.5 9.5h11a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-11a2 2 0 0 1-2-2v-12a2 2 0 0 1 2-2Z"
+    fill="none"
+    stroke="#fff"
+    stroke-width="2"
+  />
+  <rect x="12.5" y="6.5" width="7" height="4" rx="2" fill="#fff" />
+  <path
+    d="M12.5 16h7M12.5 20h5"
+    fill="none"
+    stroke="#1e9fff"
+    stroke-width="2"
+    stroke-linecap="round"
+  />
+</svg>

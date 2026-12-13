@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Online Clipboard</title>
+    <link rel="icon" href="./clipboard.svg" type="image/svg+xml" />
+    <style>
+      @import url(./style.css);
+    </style>
+  </head>
+  <body>
+    <main>
+      <textarea
+        id="clip"
+        aria-label="Clipboard content"
+        placeholder="Text here..."
+        spellcheck="false"
+      ></textarea>
+    </main>
+    <footer>
+      <div id="state">🟡Loading...</div>
+      <div id="copyright">Online Clipboard (C) Li Chunlai 2025</div>
+      <div class="footer-links">
+        <a id="link" title="Editable clipboard"></a>
+        <a id="snapshot" title="Read-only snapshot" hidden></a>
+      </div>
+    </footer>
+  </body>
+  <script src="./main.js" type="module"></script>
+</html>
