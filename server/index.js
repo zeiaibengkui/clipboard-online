@@ -157,6 +157,15 @@ function requireAdmin(request, response, next) {
     .send("Authentication required");
 }
 
+app.get("/api/health", async (_request, response, next) => {
+  try {
+    await db.query("SELECT 1");
+    response.set("Cache-Control", "no-store").json({ ok: true });
+  } catch (error) {
+    next(error);
+  }
+});
+
 app.get("/api/clips/:key", async (request, response, next) => {
   const { key } = request.params;
 

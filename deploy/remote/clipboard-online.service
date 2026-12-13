@@ -1,0 +1,26 @@
+[Unit]
+Description=Clipboard Online
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=clipboard
+Group=clipboard
+WorkingDirectory=/opt/clipboard-online
+Environment=NODE_ENV=production
+Environment=PORT=3000
+EnvironmentFile=/etc/clipboard-online.env
+ExecStart=/usr/local/bin/node-clipboard server/index.js
+Restart=on-failure
+RestartSec=5s
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/opt/clipboard-online/.data
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

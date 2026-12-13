@@ -1,0 +1,14 @@
+[Unit]
+Description=Anubis anti-bot proxy
+After=network.target nginx.service
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/anubis -bind /run/anubis/nginx.sock -bind-network unix -target unix:///run/nginx/nginx.sock -difficulty 4 -socket-mode 0666
+Restart=on-failure
+RestartSec=5
+RuntimeDirectory=anubis
+RuntimeDirectoryMode=0755
+
+[Install]
+WantedBy=multi-user.target

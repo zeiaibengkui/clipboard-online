@@ -1,0 +1,21 @@
+[Unit]
+Description=Clipboard Online
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=zabk
+Group=zabk
+WorkingDirectory=/home/zabk/Projects/clipboard-online
+Environment=NODE_ENV=production
+Environment=PORT=3000
+EnvironmentFile=/etc/clipboard-online.env
+ExecStart=/home/zabk/.nvm/versions/node/v26.7.0/bin/node server/index.js
+Restart=on-failure
+RestartSec=3s
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

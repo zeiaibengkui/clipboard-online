@@ -28,3 +28,9 @@ Set `PORT` or `PGLITE_DATA_DIR` to override the defaults.
 
 Set `ADMIN_PASSWORD` to protect `/admin` and its API with HTTP Basic auth. The
 username is `admin`.
+
+## Automatic deployment
+
+Pushes to `main` can deploy through the workflow in
+`.github/workflows/deploy.yml`. Production deployment files for the Ubuntu
+server are in `deploy/remote/`.
